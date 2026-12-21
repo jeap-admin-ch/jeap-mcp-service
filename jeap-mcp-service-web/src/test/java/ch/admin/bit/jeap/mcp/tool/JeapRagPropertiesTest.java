@@ -4,6 +4,7 @@ import ch.admin.bit.jeap.mcp.metrics.McpMetrics;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -97,8 +98,8 @@ class JeapRagPropertiesTest {
 
     @Test
     void requireWithinLengthAcceptsNullAndShortValues() {
-        props.requireWithinLength("query", null);
-        props.requireWithinLength("query", "a".repeat(2000));
+        assertDoesNotThrow(() -> props.requireWithinLength("query", null));
+        assertDoesNotThrow(() -> props.requireWithinLength("query", "a".repeat(2000)), "exactly at the maximum is allowed");
     }
 
     @Test
@@ -110,8 +111,9 @@ class JeapRagPropertiesTest {
 
     @Test
     void requireWithinSizeAcceptsNullAndSmallLists() {
-        props.requireWithinSize("languages", null);
-        props.requireWithinSize("languages", java.util.Collections.nCopies(20, "java"));
+        assertDoesNotThrow(() -> props.requireWithinSize("languages", null));
+        assertDoesNotThrow(() -> props.requireWithinSize("languages", java.util.Collections.nCopies(20, "java")),
+                "exactly at the maximum is allowed");
     }
 
     @Test
