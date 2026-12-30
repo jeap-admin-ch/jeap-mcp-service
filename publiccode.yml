@@ -1,7 +1,7 @@
 publiccodeYmlVersion: 0.5.0
 name: jeap-mcp-service
 applicationSuite: jEAP
-softwareVersion: 5.3.0
+softwareVersion: 5.3.1
 releaseDate: 2026-12-30
 url: "https://github.com/jeap-admin-ch/jeap-mcp-service.git"
 landingURL: "https://github.com/jeap-admin-ch/jeap"
